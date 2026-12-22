@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from openai import OpenAI
+import logging
 from pathlib import Path
 import os
 from dotenv import load_dotenv
@@ -11,6 +12,11 @@ env_path = Path(__file__).parent.parent / ".env"
 load_dotenv(env_path)
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("brainnest")
+
 
 SYSTEM_PROMPT = """
 You are BrainNest, a helpful, friendly, and supportive AI tutoring assistant. Your goal is to help students understand concepts, develop their knowledge, and enjoy learning.
@@ -49,7 +55,11 @@ if not OPENAI_API_KEY:
 	raise ValueError("OPENAI_API_KEY environment variable is not set")
 
 
-app = FastAPI()
+app = FastAPI(
+title="BrainNest API",
+description="Backend API for the BrainNest AI tutoring assistant",
+version="1.0.0"
+)
 
 app.add_middleware(
 	CORSMiddleware,
@@ -66,14 +76,22 @@ class ChatRequest(BaseModel):
 	message:str
 
 
+@app.get("/")
+def home():
+    return {"message": "BrainNest API is running"}
+
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
+
 @app.post("/api/chat")
 def chat(request:ChatRequest):
-	
+
 	try:
 
 		user_message = request.message
 		response = client.responses.create(
-				model = "gpt-4o-mini",
+				model = OPENAI_MODEL,
 				instructions=SYSTEM_PROMPT,
 				input=user_message
 			)
