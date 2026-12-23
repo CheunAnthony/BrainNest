@@ -6,10 +6,9 @@ export const metadata: Metadata = {
     description: 'Your AI-powered study assistant',
     icons: {
         icon: [
-            { url: '/images/favicon.ico', sizes: 'any' },
-            { url: '/images/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+            { url: '/images/brainnest-icon-96.png', sizes: '96x96', type: 'image/png' },
         ],
-        apple: '/images/apple-touch-icon.png',
+        apple: '/images/brainnest-icon-180.png',
     },
     manifest: '/images/site.webmanifest',
 }
