@@ -1,12 +1,19 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import MessageList, { ChatMessage } from '@/components/MessageList'
 import MessageInput from '@/components/MessageInput'
 
+interface AgentStatus {
+    indexing_complete: boolean
+    documents_indexed: number
+    chunks_in_db: number
+    current_file: string
+}
+
 const WELCOME_MESSAGE: ChatMessage = {
     id: 'welcome',
-    content: "Hi! I'm BrainNest, your AI tutoring assistant. What would you like to learn about today?",
+    content: "Hi! I'm BrainNest v3, your AI tutoring agent! I help you explore and search through Sherlock Holmes stories. Ask me something like \"Who is Irene Adler?\" or \"What happened in The Red-Headed League?\"",
     role: 'assistant',
 }
 
@@ -14,6 +21,27 @@ export default function Home() {
     const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE])
     const [input, setInput] = useState('')
     const [isLoading, setIsLoading] = useState(false)
+    const [agentStatus, setAgentStatus] = useState<AgentStatus | null>(null)
+
+    // Poll agent status on mount
+    useEffect(() => {
+        const checkStatus = async () => {
+            try {
+                const res = await fetch('/api/status')
+                if (res.ok) {
+                    const data = await res.json()
+                    setAgentStatus(data)
+                }
+            } catch {
+                // Retry on failure - backend might not be ready yet
+            }
+        }
+
+        checkStatus()
+        const interval = setInterval(checkStatus, 2000)
+
+        return () => clearInterval(interval)
+    }, [])
 
     const handleSend = async () => {
         const userMessage = input.trim()
@@ -58,11 +86,11 @@ export default function Home() {
 
             const data = await response.json()
 
-            // Replace loading message with actual response
+            // Replace loading message with actual response + reasoning
             setMessages((prev) =>
                 prev.map((msg) =>
                     msg.id === loadingMessageId
-                        ? { ...msg, content: data.reply, isLoading: false }
+                        ? { ...msg, content: data.reply, isLoading: false, reasoning: data.reasoning }
                         : msg
                 )
             )
@@ -107,9 +135,20 @@ export default function Home() {
                 disabled={isLoading}
             />
 
-            {/* Version tag */}
+            {/* Version tag with agent status */}
             <div className="text-center text-xs text-gray-400 py-2 bg-white border-t border-gray-100">
-                BrainNest v1
+                BrainNest v3 ·{' '}
+                {agentStatus?.indexing_complete ? (
+                    <span className="text-green-600">
+                        {agentStatus.documents_indexed} stories indexed ({agentStatus.chunks_in_db} chunks)
+                    </span>
+                ) : agentStatus?.current_file ? (
+                    <span className="text-amber-500">
+                        Indexing &quot;{agentStatus.current_file}&quot;... ({agentStatus.chunks_in_db} chunks)
+                    </span>
+                ) : (
+                    <span className="text-amber-500">Connecting...</span>
+                )}
             </div>
         </div>
     )

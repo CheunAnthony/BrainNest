@@ -7,8 +7,14 @@ requires-python = ">=3.12.10"
 dependencies = [
     "fastapi>=0.168.3",
     "jupyter>=1.1.1",
+    "langchain>=1.7.1",
+    "langchain-community>=0.4.2",
+    "langchain-openai>=1.8.11",
+    "langchain-qdrant>=1.2.0",
+    "langchain-text-splitters>=1.2.0",
     "numpy>=2.5.5",
     "openai>=3.74.1",
     "python-dotenv>=1.2.4",
+    "qdrant-client>=1.15.1",
     "uvicorn>=0.58.0",
 ]
