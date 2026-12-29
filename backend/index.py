@@ -693,7 +693,7 @@ def get_chapters():
     return {"chapters": chapters}
 
 
-@app.get("/api/debug-documents")
+@app.get("/api/documents")
 def debug_documents():
     from pathlib import Path
 

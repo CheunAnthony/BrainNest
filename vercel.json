@@ -1,4 +1,4 @@
-vercel_config = {
+{
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "services": {
         "frontend": {
