@@ -693,6 +693,29 @@ def get_chapters():
     return {"chapters": chapters}
 
 
+@app.get("/api/debug-documents")
+def debug_documents():
+    from pathlib import Path
+
+    documents_dir = Path(__file__).resolve().parent.parent / "documents"
+
+    return {
+        "python_file": str(Path(__file__).resolve()),
+        "working_directory": str(Path.cwd()),
+        "documents_path": str(documents_dir),
+        "directory_exists": documents_dir.exists(),
+        "all_files": (
+            [f.name for f in documents_dir.iterdir()]
+            if documents_dir.exists()
+            else []
+        ),
+        "matching_markdown_files": (
+            [f.name for f in documents_dir.glob("ref-*.md")]
+            if documents_dir.exists()
+            else []
+        )
+    }
+
 @app.post("/api/flashcard", response_model=FlashcardResponse)
 def generate_flashcard(request: FlashcardRequest):
     """Generate a single flashcard scoped to selected chapters."""
