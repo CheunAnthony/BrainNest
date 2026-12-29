@@ -1,38 +1,38 @@
-vercel_config = {
-    "$schema": "https://openapi.vercel.sh/vercel.json",
-    "services": {
-        "frontend": {
-            "root": "frontend/"
-        },
-        "backend": {
-            "root": "./",
-            "framework": "fastapi",
-            "entrypoint": "backend.index:app",
-            "functions": {
-                "backend/index.py": {
-                    "includeFiles": "documents/**"
-                }
-            }
-        }
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "frontend/"
     },
-    "rewrites": [
-        {
-            "source": "/api",
-            "destination": {
-                "service": "backend"
-            }
-        },
-        {
-            "source": "/api/(.)",
-            "destination": {
-                "service": "backend"
-            }
-        },
-        {
-            "source": "/(.)",
-            "destination": {
-                "service": "frontend"
-            }
-        }
-    ]
+    "backend": {
+      "root": "./",
+      "framework": "fastapi",
+      "entrypoint": "backend.index:app"
+    }
+  },
+  "functions": {
+    "backend/index.py": {
+      "includeFiles": "documents/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
 }
