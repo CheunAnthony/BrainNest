@@ -11,6 +11,10 @@
       "entrypoint": "index:app"
     }
   },
+  "functions": { 
+    "backend/index.py": { "includeFiles": "documents/**" } 
+  },
+
   "rewrites": [
     {
       "source": "/api",

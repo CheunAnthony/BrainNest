@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-    title: 'StudyBuddy',
+    title: 'BrainNest',
     description: 'Your AI-powered study assistant',
     icons: {
         icon: [
