@@ -12,8 +12,10 @@ import json
 import random
 from typing import TypedDict, Annotated, Literal, Optional
 from dotenv import load_dotenv
-from .vector import SimpleVectorDB
-from .rag import BaseRag
+"""
+from vector import SimpleVectorDB
+from rag import BaseRag
+"""
 
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langgraph.graph import StateGraph, END, add_messages
