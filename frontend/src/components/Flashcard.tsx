@@ -22,6 +22,7 @@ export default function Flashcard({ card, isFlipped, onFlip }: FlashcardProps) {
                 onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault()
+                        e.stopPropagation()
                         onFlip()
                     }
                 }}
@@ -33,7 +34,7 @@ export default function Flashcard({ card, isFlipped, onFlip }: FlashcardProps) {
                 <div className="flashcard-face flashcard-front">
                     <div className="topic-badge">{card.topic}</div>
                     <div className="flex-1 flex items-center justify-center">
-                        <p className="text-lg text-gray-800 text-center">{card.question}</p>
+                        <p className="text-lg text-gray-800 dark:text-gray-100 text-center">{card.question}</p>
                     </div>
                     <div className="text-center text-sm text-gray-400">
                         Tap to reveal answer
@@ -44,7 +45,7 @@ export default function Flashcard({ card, isFlipped, onFlip }: FlashcardProps) {
                 <div className="flashcard-face flashcard-back">
                     <div className="topic-badge">{card.topic}</div>
                     <div className="flex-1 flex items-center justify-center overflow-auto">
-                        <p className="text-base text-gray-700 text-center">{card.answer}</p>
+                        <p className="text-base text-gray-700 dark:text-gray-100 text-center">{card.answer}</p>
                     </div>
                     <div className="flex justify-center">
                         <span className={`source-badge ${card.source === 'rag' ? 'source-rag' : 'source-llm'}`}>

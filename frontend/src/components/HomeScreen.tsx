@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useState } from 'react'
+
 interface Chapter {
     id: number
     title: string
@@ -28,13 +30,39 @@ export default function HomeScreen({
     statusMessage,
 }: HomeScreenProps) {
     const showScopeToggle = selectedChapter !== null && selectedChapter > 1
+    const [theme, setTheme] = useState<'light' | 'dark'>('light')
+
+    useEffect(() => {
+        // Read initial theme from document
+        const currentTheme = document.documentElement.getAttribute('data-theme') as 'light' | 'dark'
+        if (currentTheme) {
+            setTheme(currentTheme)
+        }
+    }, [])
+
+    const toggleTheme = () => {
+        const newTheme = theme === 'dark' ? 'light' : 'dark'
+        setTheme(newTheme)
+        document.documentElement.setAttribute('data-theme', newTheme)
+        localStorage.setItem('theme', newTheme)
+    }
 
     return (
         <div className="flex flex-col items-center justify-center min-h-[80vh] px-4">
+            {/* Theme toggle in top right */}
+            <button
+                type="button"
+                onClick={toggleTheme}
+                className="theme-toggle fixed top-4 right-4"
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+                {theme === 'dark' ? '☀️' : '🌙'}
+            </button>
+
             <div className="w-full max-w-md space-y-6">
                 <div className="text-center">
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">BrainNest</h1>
-                    <p className="text-gray-600">AI Engineering Flashcards</p>
+                    <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">BrainNest</h1>
+                    <p className="text-gray-600 dark:text-gray-400">AI Engineering Flashcards</p>
                 </div>
 
                 <div className="space-y-4">

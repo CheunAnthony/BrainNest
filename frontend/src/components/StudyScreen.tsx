@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Flashcard from './Flashcard'
 import LoadingDots from './LoadingDots'
 
@@ -31,13 +32,29 @@ export default function StudyScreen({
     onOpenChat,
     onBack,
 }: StudyScreenProps) {
+    const [theme, setTheme] = useState<'light' | 'dark'>('light')
+
+    useEffect(() => {
+        const currentTheme = document.documentElement.getAttribute('data-theme') as 'light' | 'dark'
+        if (currentTheme) {
+            setTheme(currentTheme)
+        }
+    }, [])
+
+    const toggleTheme = () => {
+        const newTheme = theme === 'dark' ? 'light' : 'dark'
+        setTheme(newTheme)
+        document.documentElement.setAttribute('data-theme', newTheme)
+        localStorage.setItem('theme', newTheme)
+    }
+
     return (
         <div className="flex flex-col h-full">
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-gray-200">
+            <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
                 <button
                     onClick={onBack}
-                    className="text-gray-600 hover:text-gray-900 flex items-center gap-1 py-2 px-3 -ml-3 rounded-lg hover:bg-gray-100 transition-colors"
+                    className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 flex items-center gap-1 py-2 px-3 -ml-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                     aria-label="Back to chapter selection"
                 >
                     <svg
@@ -54,8 +71,15 @@ export default function StudyScreen({
                     </svg>
                     <span>Back</span>
                 </button>
-                <h1 className="text-lg font-semibold text-gray-900">Study Mode</h1>
-                <div className="w-16" /> {/* Spacer for alignment */}
+                <h1 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Study Mode</h1>
+                <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="theme-toggle"
+                    aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                >
+                    {theme === 'dark' ? '☀️' : '🌙'}
+                </button>
             </div>
 
             {/* Main content */}
@@ -63,18 +87,18 @@ export default function StudyScreen({
                 {isLoading ? (
                     <div className="flex flex-col items-center gap-4">
                         <LoadingDots />
-                        <p className="text-gray-500">Generating flashcard...</p>
+                        <p className="text-gray-500 dark:text-gray-400">Generating flashcard...</p>
                     </div>
                 ) : card ? (
                     <Flashcard card={card} isFlipped={isFlipped} onFlip={onFlip} />
                 ) : (
-                    <p className="text-gray-500">No flashcard loaded</p>
+                    <p className="text-gray-500 dark:text-gray-400">No flashcard loaded</p>
                 )}
             </div>
 
             {/* Action buttons */}
             {card && !isLoading && (
-                <div className="p-4 border-t border-gray-200">
+                <div className="p-4 border-t border-gray-200 dark:border-gray-700">
                     <div className="flex gap-3 max-w-md mx-auto">
                         <button
                             onClick={onGotIt}
@@ -89,7 +113,7 @@ export default function StudyScreen({
                             Study More
                         </button>
                     </div>
-                    <p className="text-center text-xs text-gray-400 mt-2">
+                    <p className="text-center text-xs text-gray-500 dark:text-gray-400 mt-2">
                         Press Space to flip card
                     </p>
                 </div>

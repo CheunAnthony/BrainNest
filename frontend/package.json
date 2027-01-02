@@ -1,6 +1,6 @@
 {
-  "name": "studybuddy-v1",
-  "version": "1.0.0",
+  "name": "BrainNest-v5",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",

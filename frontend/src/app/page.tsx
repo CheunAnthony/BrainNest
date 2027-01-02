@@ -122,8 +122,14 @@ export default function Home() {
             }
 
             if (e.code === 'Space' && currentScreen === 'study' && !chatOpen) {
+                // Prevent page scroll
                 e.preventDefault()
-                setIsFlipped((prev) => !prev)
+                // Only flip if the flashcard itself isn't handling this event
+                // (flashcard has role="button" and handles Space via onKeyDown)
+                const target = e.target as HTMLElement
+                if (!target.closest('.flashcard')) {
+                    setIsFlipped((prev) => !prev)
+                }
             }
 
             if (e.code === 'Escape' && chatOpen) {
@@ -242,7 +248,11 @@ export default function Home() {
                 setChatMessages((prev) =>
                     prev.map((msg) =>
                         msg.id === assistantMsgId
-                            ? { ...msg, content: data.reply, isLoading: false }
+                            ? {
+                                ...msg,
+                                content: data.reply,
+                                isLoading: false,
+                            }
                             : msg
                     )
                 )
@@ -278,7 +288,7 @@ export default function Home() {
     }
 
     return (
-        <div className="flex h-screen bg-white">
+        <div className="flex h-screen bg-white dark:bg-[hsl(220,15%,13%)]">
             {/* Sidebar - desktop only, visible during study */}
             {currentScreen === 'study' && (
                 <Sidebar
